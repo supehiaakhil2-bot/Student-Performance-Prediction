@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="hero">
+  <div class="tag">AI & MACHINE LEARNING PROJECT</div>
+  <h1>Student Performance Predictor</h1>
+  <p>Enter student information to estimate the final grade (G3) using a machine learning model.</p>
+</header>
+<main class="container">
+  {% if prediction is not none %}
+  <section class="result">
+    <span>Predicted Final Grade (G3)</span>
+    <strong>{{ prediction }} <small>/ 20</small></strong>
+    <p>This is an estimate from the trained model, not an official grade.</p>
+  </section>
+  {% endif %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="POST">
+    <h2>Student details</h2>
+    <p class="hint">Complete all fields. Use the dataset's rating scales where shown.</p>
+    <div class="grid">
+      {% for field, options in choices.items() %}
+      <label>{{ categorical_labels[field] }}
+        <select name="{{ field }}" required>
+          <option value="" disabled selected>Select</option>
+          {% for option in options %}<option value="{{ option }}">{{ option }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endfor %}
+      {% for field, label, minimum, maximum in numeric_fields %}
+      <label>{{ label }}
+        <input type="number" name="{{ field }}" min="{{ minimum }}" max="{{ maximum }}" required>
+      </label>
+      {% endfor %}
+    </div>
+    <button type="submit">Predict final grade</button>
+  </form>
+  <p class="footnote">Model trained on the supplied student_performance.csv dataset. Predictions may be inaccurate for individual students.</p>
+</main>
+</body></html>
